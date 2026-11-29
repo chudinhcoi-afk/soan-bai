@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soanbai v2.10 - Soạn Kế Hoạch Bài Dạy Toán THPT</title>
+  <title>Soanbai v2.11 - Soạn Kế Hoạch Bài Dạy Toán THPT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -64,6 +64,19 @@
     .hint.warn { color: var(--warn); }
     .stack { display: flex; flex-direction: column; gap: 10px; }
     .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gh-sep { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 2px; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+    .check input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); }
+    .lib-tools { display: flex; gap: 8px; }
+    .lib-tools input { flex: 1; }
+    .lib-tools .btn { min-height: 38px; }
+    .lib-list { max-height: 320px; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+    .lib-grade { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 6px 0 2px; }
+    .lib-item { font: inherit; text-align: left; background: #f6f8fc; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 1px; }
+    .lib-item:hover { background: #edf1f8; border-color: #b9c2d3; }
+    .lib-item:focus-visible { outline: 3px solid rgba(36, 87, 214, .45); outline-offset: 1px; }
+    .lib-item .who { font-size: 12px; color: var(--muted); }
+    .lib-item.active { border-color: var(--blue); background: #e4ecfc; }
 
     .note { border-radius: 8px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; }
     .note.nls { background: #f1f5fd; border: 1px solid #cdd9f3; color: var(--ink); }
@@ -124,7 +137,7 @@
 
   <header class="topbar">
     <div class="topbar-in">
-      <h1 class="brand">Soanbai <span class="ver" title="Phiên bản">v2.10</span></h1>
+      <h1 class="brand">Soanbai <span class="ver" title="Phiên bản">v2.11</span></h1>
       <p class="tagline">Soạn kế hoạch bài dạy Toán 10, 11, 12 ra mã LaTeX và PDF, theo PPCT và Khung năng lực số (Thông tư 02/2025/TT-BGDĐT)</p>
     </div>
   </header>
@@ -163,7 +176,38 @@
             </ol>
             <p class="hint">Khóa giống như mật khẩu: không gửi cho người khác, không đăng lên mạng. Google có gói miễn phí nhưng giới hạn số lần gọi mỗi phút và mỗi ngày (mức cụ thể xem trên trang của Google); nếu gặp báo lỗi vượt hạn mức (quota, 429) thì chờ một lúc rồi soạn lại. Nếu lộ khóa, vào lại trang trên để xóa khóa cũ và tạo khóa mới.</p>
           </details>
+          <div class="field full gh-sep">
+            <label for="ghRepo">Kho giáo án trên GitHub (tài khoản/kho)</label>
+            <input type="text" id="ghRepo" class="mono" placeholder="chudinhcoi-afk/giao-an" autocomplete="off" spellcheck="false" data-persist />
+          </div>
+          <div class="field full">
+            <label for="ghToken">Khóa truy cập GitHub</label>
+            <input type="password" id="ghToken" class="mono" placeholder="github_pat_..." autocomplete="off" spellcheck="false" />
+          </div>
+          <label class="check full"><input type="checkbox" id="ghAuto" checked /> Tự lưu lên GitHub mỗi khi soạn xong một giáo án</label>
+          <details class="guide full" id="ghGuide">
+            <summary>Hướng dẫn tạo khóa truy cập GitHub</summary>
+            <ol>
+              <li>Đăng nhập GitHub, mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+              <li>Đặt tên (vd <code>Soanbai</code>), chọn thời hạn. Ở <b>Repository access</b> chọn <b>Only select repositories</b> và chọn đúng kho giáo án.</li>
+              <li>Ở <b>Permissions → Repository permissions</b>, mục <b>Contents</b> chọn <b>Read and write</b>. Bấm <b>Generate token</b> rồi sao chép.</li>
+              <li>Dán vào ô "Khóa truy cập GitHub" ở trên. Phần mềm tự lưu trên máy này.</li>
+            </ol>
+            <p class="hint">Chỉ cấp quyền cho <b>một kho giáo án</b>, không cấp cho mọi kho: khóa được lưu trong trình duyệt. Dùng chung kho của người khác (được mời làm cộng tác viên) thì kiểu khóa trên không dùng được, cần khóa kiểu <i>classic</i> có quyền <code>repo</code>; đơn giản hơn là mỗi người tạo một kho riêng tư của mình.</p>
+          </details>
           <p class="hint full">Các ô này được lưu trên trình duyệt của máy này theo lần sửa gần nhất.</p>
+        </div>
+      </details>
+
+      <details class="card" id="libCard" ontoggle="if (this.open && !libLoaded) loadLibrary()">
+        <summary>Giáo án đã lưu trên GitHub <span id="libChip" class="chip warn">Chưa kết nối</span></summary>
+        <div class="stack">
+          <div class="lib-tools">
+            <input type="text" id="libFilter" placeholder="Lọc theo tên bài, người soạn..." oninput="renderLibrary()" aria-label="Lọc giáo án đã lưu" />
+            <button type="button" class="btn btn-soft" onclick="loadLibrary()">Tải lại</button>
+          </div>
+          <div id="libList" class="lib-list"><p class="hint">Nhập kho và khóa GitHub ở mục trên để xem các giáo án đã lưu.</p></div>
+          <p class="hint">Bấm một giáo án để mở lại: xem trước, xuất PDF, chép mã như vừa soạn xong.</p>
         </div>
       </details>
 
@@ -333,6 +377,13 @@
         <div id="usageInfo" class="mono"></div>
         <span id="savedInfo" class="hint"></span>
       </div>
+      <div class="saved-row">
+        <span id="ghInfo" class="hint"></span>
+        <button id="btnGhSave" type="button" class="btn btn-soft" onclick="saveToGithub(false)" disabled>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          Lưu lên GitHub
+        </button>
+      </div>
     </section>
   </main>
 
@@ -413,8 +464,9 @@
     // v2.8  Sửa \\end{longtable thiếu ngoặc đóng; khi giáo án dài phải viết tiếp thì nối theo dòng trọn vẹn, không nối giữa lệnh
     // v2.9  Xem trước, xuất PDF: chọn phông Latin Modern (phông mặc định của LaTeX, có đủ dấu tiếng Việt) hoặc Times New Roman; chỉnh giãn dòng, main.tex theo cùng mức giãn dòng
     // v2.10 File PDF tải về tự đặt tên theo lớp và tên bài, vd "Lớp 11 - Bài 15 Giới hạn của dãy số"
+    // v2.11 Lưu giáo án lên kho GitHub riêng (tự lưu khi soạn xong hoặc bấm nút), mục "Giáo án đã lưu trên GitHub" để mở lại dùng tiếp
     const APP_NAME = 'Soanbai';
-    const APP_VERSION = '2.8';
+    const APP_VERSION = '2.11';
     const MODEL = 'gemini-3.6-flash';
     const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
     const MAX_OUTPUT_TOKENS = 65536;   // tránh bị cắt cụt giáo án nhiều tiết
@@ -1260,7 +1312,8 @@ ${p.departmentName ? `    \\textbf{TỔ: ${escapeTex(p.departmentName)}}\\par\n`
         nlsNote: currentNlsNote,
         tiet: currentTiet,
         digitalTools: document.getElementById('digitalTools').value.trim(),
-        coreContent: document.getElementById('coreContent').value.trim()
+        coreContent: document.getElementById('coreContent').value.trim(),
+        school: document.getElementById('schoolSelect').selectedOptions[0]?.textContent || ''
       };
       const thinkingLevel = document.getElementById('thinkingLevel').value;
       const userPrompt = buildUserPrompt(p);
@@ -1299,6 +1352,7 @@ ${p.departmentName ? `    \\textbf{TỔ: ${escapeTex(p.departmentName)}}\\par\n`
         document.getElementById('btnCopy').disabled = false;
         setLastDoc(p, clean, true);
         showUsage(usage, note);
+        if (document.getElementById('ghAuto').checked && ghCfg()) saveToGithub(true);   // chạy nền, lỗi mạng không làm mất bản trên máy
       } catch (err) {
         if (err.name === 'AbortError') {
           if (body) {
@@ -1359,12 +1413,15 @@ ${p.departmentName ? `    \\textbf{TỔ: ${escapeTex(p.departmentName)}}\\par\n`
     // LaTeX đặt sẵn dòng cao 1,2 lần cỡ chữ nên \setstretch = mức giãn dòng / 1,2 thì khoảng cách dòng bằng bản xem trước
     function mainTexNow() { const lh = parseFloat(document.getElementById('pdf_lh').value) || 1.35; return MAIN_TEX.replace('__GIANDONG__', (lh/1.2).toFixed(2)); }
     function copyMain() { return copyText(mainTexNow(), document.getElementById('mainTex'), 'btnCopyMainText'); }
+    // main.tex đã ghép sẵn mã giáo án: biên dịch thẳng trên Overleaf
+    function fullTexFile(body) {
+      return mainTexNow().replace(/^% Cách dùng[^]*?pdfLaTeX\.\n/m, '% File hoàn chỉnh: dán vào main.tex trên Overleaf rồi biên dịch bằng pdfLaTeX.\n')
+                         .replace(/\\input\{giaoan\}.*\n/, () => body + '\n');
+    }
     function copyFullFile() {
       const body = document.getElementById('outputLatex').value;
       if (!body.trim()) return;
-      const full = mainTexNow().replace(/^% Cách dùng[^]*?pdfLaTeX\.\n/m, '% File hoàn chỉnh: dán vào main.tex trên Overleaf rồi biên dịch bằng pdfLaTeX.\n')
-                           .replace(/\\input\{giaoan\}.*\n/, () => body + '\n');
-      return copyText(full, null, 'btnCopyAllText');
+      return copyText(fullTexFile(body), null, 'btnCopyAllText');
     }
 
     // ===================== VẼ HÌNH TikZ (tập lệnh cơ bản) -> SVG cho bản xem trước PDF =====================
@@ -1960,6 +2017,8 @@ ${hasBot ? strip('bot', cfg.fl, cfg.fc, cfg.fr) : ''}
       document.getElementById('btnPdf').disabled = false;
       document.getElementById('btnCopy').disabled = false;
       document.getElementById('btnCopyAll').disabled = false;
+      document.getElementById('btnGhSave').disabled = !complete;
+      setGhInfo('');
       if (!skipSave) {
         try { localStorage.setItem(LASTDOC_KEY, JSON.stringify({ p, body, complete, at })); }
         catch (e) { at = 0; }      // bộ nhớ trình duyệt đầy hoặc bị chặn: vẫn dùng được trong phiên này
@@ -1975,6 +2034,8 @@ ${hasBot ? strip('bot', cfg.fl, cfg.fc, cfg.fr) : ''}
       document.getElementById('btnPdf').disabled = true;
       document.getElementById('btnCopy').disabled = true;
       document.getElementById('btnCopyAll').disabled = true;
+      document.getElementById('btnGhSave').disabled = true;
+      setGhInfo('');
       showSavedInfo();
     }
     function restoreLastDoc() {
@@ -2025,6 +2086,206 @@ ${hasBot ? strip('bot', cfg.fl, cfg.fc, cfg.fr) : ''}
       document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePdfPreview(); });
     }
 
+    // ===================== KHO GIÁO ÁN TRÊN GITHUB =====================
+    // Mỗi giáo án lưu 2 file trong kho riêng: lop-<khối>/<tên bài> - <người soạn>.json (app đọc lại)
+    // và .tex cùng tên (main.tex đã ghép mã giáo án, mở/tải trực tiếp trên GitHub hoặc dán vào Overleaf).
+    const GH_TOKEN_KEY = 'local_github_token', GH_DEFAULT_REPO = 'chudinhcoi-afk/giao-an', GH_GRADES = ['10', '11', '12'];
+    let libItems = [], libLoaded = false, libBusy = false;
+
+    function ghCfg() {
+      const repo = document.getElementById('ghRepo').value.trim()
+        .replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+      const token = document.getElementById('ghToken').value.trim();
+      return /^[\w.-]+\/[\w.-]+$/.test(repo) && token ? { repo, token } : null;
+    }
+    function setGhInfo(text, warn) {
+      const el = document.getElementById('ghInfo');
+      el.textContent = text;
+      el.classList.toggle('warn', !!warn);
+    }
+    // base64 cho chữ tiếng Việt (btoa/atob chỉ nhận kí tự 1 byte)
+    function b64EncodeUtf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    }
+    function b64DecodeUtf8(b64) {
+      const bin = atob(String(b64).replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    function ghSafeName(s) {
+      return String(s || '').normalize('NFC').replace(/[\\/:*?"<>|#%\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim()
+        .replace(/^(Bài \d+)\.\s*/i, '$1 ').replace(/[. ]+$/, '').slice(0, 110).trim();
+    }
+    function ghPathFor(p) {
+      const bai = ghSafeName(p.lessonName) || 'Giáo án', gv = ghSafeName(p.teacherName);
+      return `lop-${GH_GRADES.includes(String(p.grade)) ? p.grade : 'khac'}/${bai}${gv ? ' - ' + gv : ''}`;
+    }
+    async function ghApi(cfg, method, path, body) {
+      const url = `https://api.github.com/repos/${cfg.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+      const res = await fetch(url, {
+        method, cache: 'no-store',
+        headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+                   ...(body ? { 'Content-Type': 'application/json' } : {}) },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (method === 'GET' && res.status === 404) return null;
+      if (!res.ok) {
+        let msg = '';
+        try { msg = (await res.json()).message || ''; } catch (e) {}
+        const why = { 401: 'khóa truy cập sai hoặc đã hết hạn', 403: 'khóa không có quyền ghi vào kho này (cần Contents: Read and write)',
+                      404: 'không thấy kho, hoặc khóa chưa được cấp quyền vào kho này' }[res.status];
+        const err = new Error(why || `GitHub báo lỗi ${res.status}${msg ? ': ' + msg : ''}`);
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
+    }
+    async function ghPutFile(cfg, path, text, message) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const old = await ghApi(cfg, 'GET', path);          // cần sha của bản cũ để ghi đè
+        try {
+          return await ghApi(cfg, 'PUT', path, { message, content: b64EncodeUtf8(text), ...(old && old.sha ? { sha: old.sha } : {}) });
+        } catch (e) {
+          if (attempt === 0 && (e.status === 409 || e.status === 422)) continue;   // sha vừa đổi: đọc lại rồi ghi lần nữa
+          throw e;
+        }
+      }
+    }
+
+    async function saveToGithub(auto) {
+      if (!lastDoc || !lastDoc.complete) return;
+      const cfg = ghCfg();
+      if (!cfg) {
+        if (!auto) {
+          document.getElementById('setupCard').open = true;
+          document.getElementById(document.getElementById('ghToken').value.trim() ? 'ghRepo' : 'ghToken').focus();
+          alert('Vui lòng nhập kho GitHub (dạng tài khoản/kho) và khóa truy cập ở mục thiết lập.');
+        }
+        return;
+      }
+      const doc = lastDoc, btn = document.getElementById('btnGhSave');
+      const base = ghPathFor(doc.p), nice = base.split('/').pop();
+      btn.disabled = true;
+      setGhInfo('Đang lưu lên GitHub...');
+      try {
+        const record = { app: APP_NAME, version: APP_VERSION, savedAt: new Date().toISOString(), p: doc.p, body: doc.body, complete: true };
+        const tex = fullTexFile(buildHeader(doc.p) + '\n' + doc.body + '\n' + buildFooter(doc.p));
+        const msg = `Lớp ${doc.p.grade}: ${nice}`;
+        await ghPutFile(cfg, base + '.json', JSON.stringify(record, null, 1) + '\n', msg);
+        await ghPutFile(cfg, base + '.tex', tex, msg);
+        if (lastDoc === doc) setGhInfo(`Đã lưu lên GitHub: ${base}.tex`);
+        libLoaded = false;
+        if (document.getElementById('libCard').open) loadLibrary();
+      } catch (e) {
+        if (lastDoc === doc) setGhInfo(`Chưa lưu được lên GitHub (${e.message}). Bản trên máy vẫn còn, bấm "Lưu lên GitHub" để thử lại.`, true);
+      } finally {
+        if (lastDoc === doc) btn.disabled = false;
+      }
+    }
+
+    function updateLibChip(text, ok) {
+      const chip = document.getElementById('libChip');
+      chip.textContent = text;
+      chip.classList.toggle('warn', !ok);
+    }
+    async function loadLibrary() {
+      const list = document.getElementById('libList');
+      const cfg = ghCfg();
+      if (!cfg) {
+        updateLibChip('Chưa kết nối', false);
+        list.innerHTML = '<p class="hint">Nhập kho và khóa GitHub ở mục trên để xem các giáo án đã lưu.</p>';
+        return;
+      }
+      if (libBusy) return;
+      libBusy = true;
+      list.innerHTML = '<p class="hint">Đang tải danh sách...</p>';
+      try {
+        const dirs = await Promise.all(GH_GRADES.map(g => ghApi(cfg, 'GET', 'lop-' + g)));
+        libItems = [];
+        dirs.forEach((files, i) => (Array.isArray(files) ? files : []).forEach(f => {
+          if (f.type !== 'file' || !/\.json$/i.test(f.name)) return;
+          const name = f.name.replace(/\.json$/i, ''), cut = name.lastIndexOf(' - ');
+          libItems.push({ grade: GH_GRADES[i], path: f.path, title: cut > 0 ? name.slice(0, cut) : name, who: cut > 0 ? name.slice(cut + 3) : '' });
+        }));
+        const coll = new Intl.Collator('vi', { numeric: true });
+        libItems.sort((a, b) => a.grade - b.grade || coll.compare(a.title, b.title) || coll.compare(a.who, b.who));
+        libLoaded = true;
+        updateLibChip(`${libItems.length} giáo án`, true);
+        renderLibrary();
+      } catch (e) {
+        updateLibChip('Lỗi kết nối', false);
+        list.innerHTML = '';
+        const p = document.createElement('p'); p.className = 'hint warn'; p.textContent = 'Không tải được danh sách: ' + e.message;
+        list.append(p);
+      } finally {
+        libBusy = false;
+      }
+    }
+    function renderLibrary() {
+      const list = document.getElementById('libList');
+      if (!libLoaded) return;
+      const q = document.getElementById('libFilter').value.trim().toLocaleLowerCase('vi');
+      const items = libItems.filter(it => !q || (it.title + ' ' + it.who).toLocaleLowerCase('vi').includes(q));
+      list.replaceChildren();
+      if (!items.length) {
+        const p = document.createElement('p'); p.className = 'hint';
+        p.textContent = libItems.length ? 'Không có giáo án khớp từ lọc.' : 'Kho chưa có giáo án nào. Soạn xong một bài, phần mềm sẽ lưu vào đây.';
+        list.append(p);
+        return;
+      }
+      let grade = null;
+      for (const it of items) {
+        if (it.grade !== grade) {
+          grade = it.grade;
+          const h = document.createElement('div'); h.className = 'lib-grade'; h.textContent = 'Toán ' + grade;
+          list.append(h);
+        }
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'lib-item'; b.dataset.path = it.path;
+        const t = document.createElement('span'); t.textContent = it.title;
+        b.append(t);
+        if (it.who) { const w = document.createElement('span'); w.className = 'who'; w.textContent = it.who; b.append(w); }
+        b.onclick = () => openFromGithub(it.path, b);
+        list.append(b);
+      }
+    }
+    async function openFromGithub(path, btn) {
+      const cfg = ghCfg();
+      if (!cfg) return;
+      if (lastDoc && !confirm('Mở giáo án này? Giáo án đang hiện trên màn hình sẽ được thay thế (bản đã lưu trên GitHub không mất).')) return;
+      document.querySelectorAll('.lib-item.active').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      try {
+        const f = await ghApi(cfg, 'GET', path);
+        if (!f || !f.content) throw new Error('không đọc được file (file trống hoặc quá lớn)');
+        const d = JSON.parse(b64DecodeUtf8(f.content));
+        if (!d || !d.p || typeof d.body !== 'string' || !d.p.lessonName) throw new Error('file không đúng định dạng giáo án Soanbai');
+        const body = sanitizeLatexCode(d.body);
+        document.getElementById('outputLatex').value = buildHeader(d.p) + '\n' + body + '\n' + buildFooter(d.p);
+        document.getElementById('usageInfo').textContent = '';
+        setLastDoc(d.p, body, true);
+        setGhInfo(`Đang mở giáo án từ GitHub: ${path.replace(/\.json$/i, '')}`);
+      } catch (e) {
+        btn.classList.remove('active');
+        alert('Không mở được giáo án: ' + e.message);
+      }
+    }
+    function initGithub() {
+      const repo = document.getElementById('ghRepo'), token = document.getElementById('ghToken'), auto = document.getElementById('ghAuto');
+      if (!repo.value.trim()) repo.value = GH_DEFAULT_REPO;
+      token.value = localStorage.getItem(GH_TOKEN_KEY) || '';
+      auto.checked = localStorage.getItem('kbd_ghAuto') !== '0';
+      auto.addEventListener('change', () => { try { localStorage.setItem('kbd_ghAuto', auto.checked ? '1' : '0'); } catch (e) {} });
+      const changed = () => { libLoaded = false; if (!ghCfg()) updateLibChip('Chưa kết nối', false); };
+      token.addEventListener('input', () => { try { localStorage.setItem(GH_TOKEN_KEY, token.value.trim()); } catch (e) {} changed(); });
+      repo.addEventListener('input', changed);
+      updateLibChip(ghCfg() ? 'Bấm để xem' : 'Chưa kết nối', !!ghCfg());
+    }
+
     // Thẻ thiết lập: tự mở và báo khi chưa có khóa API
     function updateSetupChip(autoOpen) {
       const has = !!document.getElementById('apiKey').value.trim();
@@ -2037,6 +2298,7 @@ ${hasBot ? strip('bot', cfg.fl, cfg.fc, cfg.fr) : ''}
     // ===================== KHỞI TẠO =====================
     document.getElementById('apiKey').value = localStorage.getItem('local_gemini_api_key') || '';
     initPersistence();
+    initGithub();
     initPdf();
     document.getElementById('mainTex').value = mainTexNow();
     populateLessonOptions();
